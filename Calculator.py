@@ -4,11 +4,11 @@ f_num=0
 math_type=""
 
 root=tk.Tk()
-root.configure(bg="#1c1c1c")
-root.geometry("400x500")
+root.configure(bg="#121212")
+root.geometry("380x520")
 
-display = tk.Entry(root, width=35, borderwidth=0, justify="right", bg="#1c1c1c", fg="white", insertbackground="white", font=("Arial",24))
-display.grid(row=0,column=0,columnspan=4,padx=10,pady=10)
+display = tk.Entry(root, width=18, borderwidth=0, justify="right", bg="#121212", fg="white", insertbackground="white", font=("Segoe UI",24))
+display.grid(row=0,column=0,columnspan=4,padx=16,pady=(16,8),ipady=12,sticky="nsew")
 
 def button_add():
     content = display.get()
@@ -69,40 +69,44 @@ def button_clear():
 
 
 
-button_7 = tk.Button(root, text="7",  bg="#333333", fg="white", activebackground="#444444", font=("Arial",14), command=lambda: button_click(7))
-button_7.grid(row=1,column=0, sticky="nsew",padx=2, pady=2)
-button_8 = tk.Button(root, text="8",  bg="#333333", fg="white", activebackground="#444444", font=("Arial",14), command=lambda: button_click(8))
-button_8.grid(row=1,column=1, sticky="nsew",padx=2, pady=2)
-button_9 = tk.Button(root, text="9",  bg="#333333", fg="white", activebackground="#444444", font=("Arial",14), command=lambda: button_click(9))
-button_9.grid(row=1,column=2, sticky="nsew",padx=2, pady=2)
-btn_divide = tk.Button(root, text="/", bg="#333333", fg="white", activebackground="#444444", font=("Arial",14), command=lambda: button_divide())
-btn_divide.grid(row=1,column=3, sticky="nsew",padx=2, pady=2)
-button_4 = tk.Button(root, text="4",  bg="#333333", fg="white", activebackground="#444444", font=("Arial",14), command=lambda: button_click(4))
-button_4.grid(row=2,column=0, sticky="nsew",padx=2, pady=2)
-button_5 = tk.Button(root, text="5",  bg="#333333", fg="white", activebackground="#444444", font=("Arial",14), command=lambda: button_click(5))
-button_5.grid(row=2,column=1, sticky="nsew",padx=2, pady=2)
-button_6 = tk.Button(root, text="6",  bg="#333333", fg="white", activebackground="#444444", font=("Arial",14), command=lambda: button_click(6))
-button_6.grid(row=2,column=2, sticky="nsew",padx=2, pady=2)
-btn_multiply = tk.Button(root, text="x", bg="#333333", fg="white", activebackground="#444444", font=("Arial",14), command=lambda: button_multiply())
-btn_multiply.grid(row=2,column=3, sticky="nsew",padx=2, pady=2)
-button_1 = tk.Button(root, text="1",  bg="#333333", fg="white", activebackground="#444444", font=("Arial",14), command=lambda: button_click(1))
-button_1.grid(row=3,column=0, sticky="nsew",padx=2, pady=2)
-button_2 = tk.Button(root, text="2",  bg="#333333", fg="white", activebackground="#444444", font=("Arial",14), command=lambda: button_click(2))
-button_2.grid(row=3,column=1, sticky="nsew",padx=2, pady=2)
-button_3 = tk.Button(root, text="3",  bg="#333333", fg="white", activebackground="#444444", font=("Arial",14), command=lambda: button_click(3))
-button_3.grid(row=3,column=2, sticky="nsew",padx=2, pady=2)
-btn_minus = tk.Button(root, text="-", bg="#333333", fg="white", activebackground="#444444", font=("Arial",14), command=lambda: button_sub())
-btn_minus.grid(row=3,column=3, sticky="nsew",padx=2, pady=2)
-button_clr = tk.Button(root, text="CLEAR",  bg="#333333", fg="white", activebackground="#444444", font=("Arial",14), command=lambda: button_clear())
-button_clr.grid(row=4,column=0, sticky="nsew",padx=2, pady=2)
-button_0 = tk.Button(root, text="0",  bg="#333333", fg="white", activebackground="#444444", font=("Arial",14), command=lambda: button_click(0))
-button_0.grid(row=4,column=1, sticky="nsew",padx=2, pady=2)
-btn_equal = tk.Button(root, text="=", bg="#333333", fg="white", activebackground="#444444", font=("Arial",14), command=lambda: button_equal())
-btn_equal.grid(row=4,column=2, sticky="nsew",padx=2, pady=2)
-btn_add = tk.Button(root, text="+",  bg="#333333", fg="white", activebackground="#444444", font=("Arial",14), command=lambda: button_add())
-btn_add.grid(row=4,column=3, sticky="nsew",padx=2, pady=2)
+number_bg = "#2d2d2d"
+op_bg = "#ff9500"
+equal_bg = "#34c759"
+clear_bg = "#ff3b30"
 
+def create_button(text, row, column, command, bg, fg="white", columnspan=1):
+    button = tk.Button(
+        root,
+        text=text,
+        bg=bg,
+        fg=fg,
+        activebackground="#555555",
+        activeforeground=fg,
+        font=("Segoe UI",16),
+        bd=0,
+        relief="flat",
+        highlightthickness=0,
+        command=command,
+    )
+    button.grid(row=row, column=column, columnspan=columnspan, sticky="nsew", padx=4, pady=4)
+    return button
 
+button_7 = create_button("7", 1, 0, lambda: button_click(7), number_bg)
+button_8 = create_button("8", 1, 1, lambda: button_click(8), number_bg)
+button_9 = create_button("9", 1, 2, lambda: button_click(9), number_bg)
+btn_divide = create_button("/", 1, 3, lambda: button_divide(), op_bg)
+button_4 = create_button("4", 2, 0, lambda: button_click(4), number_bg)
+button_5 = create_button("5", 2, 1, lambda: button_click(5), number_bg)
+button_6 = create_button("6", 2, 2, lambda: button_click(6), number_bg)
+btn_multiply = create_button("x", 2, 3, lambda: button_multiply(), op_bg)
+button_1 = create_button("1", 3, 0, lambda: button_click(1), number_bg)
+button_2 = create_button("2", 3, 1, lambda: button_click(2), number_bg)
+button_3 = create_button("3", 3, 2, lambda: button_click(3), number_bg)
+btn_minus = create_button("-", 3, 3, lambda: button_sub(), op_bg)
+button_clr = create_button("C", 4, 0, lambda: button_clear(), clear_bg)
+button_0 = create_button("0", 4, 1, lambda: button_click(0), number_bg)
+btn_equal = create_button("=", 4, 2, lambda: button_equal(), equal_bg)
+btn_add = create_button("+", 4, 3, lambda: button_add(), op_bg)
 
 
 root.title("Simple Calculator")
@@ -112,7 +116,7 @@ for i in range(4):
     root.grid_columnconfigure(i, weight=1)
 
 # Configure all 4 button rows to expand equally 
-for i in range(1, 5):
+for i in range(5):
     root.grid_rowconfigure(i, weight=1)
 
 root.mainloop()
